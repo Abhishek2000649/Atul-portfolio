@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atul Kumar | Cyber Security Analyst</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Typed.js for Hero Animation -->
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <!-- Scroll Reveal -->
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #020617; color: #f8fafc; }
+        .glass { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .blue-gradient { background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%); }
+        .text-blue-accent { color: #60a5fa; }
+        .bg-blue-accent { background-color: #3b82f6; }
+        
+        /* Floating Animation */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        .floating { animation: float 4s ease-in-out infinite; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 10px; }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- LOADING SCREEN -->
+    <div id="loader" class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950 transition-opacity duration-700">
+        <div class="h-12 w-12 animate-spin rounded-full border-4 border-blue-500 border-t-transparent"></div>
+    </div>
+
+    <!-- HEADER -->
+   <header class="fixed top-0 w-full z-50 px-4 py-3 bg-black/70 backdrop-blur-md">
+  <nav class="max-w-7xl mx-auto flex items-center justify-between">
+
+    <!-- Logo -->
+    <div class="text-2xl font-bold text-white">
+      My<span class="text-blue-500">Portfolio</span>
+    </div>
+
+    <!-- Desktop Menu -->
+    <div class="hidden md:flex items-center space-x-8 font-medium text-white">
+
+      <a href="#home" class="flex items-center gap-2 hover:text-blue-400">
+        <!-- Home Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 10L12 3l9 7v9a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2z"/>
+        </svg>
+        Home
+      </a>
+
+      <a href="#about" class="flex items-center gap-2 hover:text-blue-400">
+        <!-- About Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="7" r="4"/>
+          <path d="M5.5 21a6.5 6.5 0 0 1 13 0"/>
+        </svg>
+        About
+      </a>
+
+      <a href="#skills" class="flex items-center gap-2 hover:text-blue-400">
+        <!-- Skills Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 20h9"/>
+          <path d="M12 4h9"/>
+          <path d="M4 9h16"/>
+          <path d="M4 15h16"/>
+        </svg>
+        Skills
+      </a>
+
+      <a href="#contact" class="flex items-center gap-2 hover:text-blue-400">
+        <!-- Contact Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15a4 4 0 0 1-4 4H7l-4 4V5a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/>
+        </svg>
+        Contact
+      </a>
+
+    </div>
+
+    <!-- Right Section -->
+    <div class="flex items-center gap-3">
+
+      <!-- Hire Me -->
+      <a href="#contact" class="hidden md:block bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-full font-semibold transition">
+        Hire Me
+      </a>
+
+      <!-- Hamburger -->
+      <button id="menu-btn" class="md:hidden text-white focus:outline-none">
+        <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="hidden flex-col mt-4 space-y-4 bg-black/90 p-5 rounded-xl text-white md:hidden">
+
+    <a href="#home" class="flex items-center gap-3 hover:text-blue-400">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 10L12 3l9 7v9a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2z"/>
+      </svg>
+      Home
+    </a>
+
+    <a href="#about" class="flex items-center gap-3 hover:text-blue-400">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="7" r="4"/>
+        <path d="M5.5 21a6.5 6.5 0 0 1 13 0"/>
+      </svg>
+      About
+    </a>
+
+    <a href="#skills" class="flex items-center gap-3 hover:text-blue-400">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 20h9"/>
+        <path d="M12 4h9"/>
+        <path d="M4 9h16"/>
+        <path d="M4 15h16"/>
+      </svg>
+      Skills
+    </a>
+
+    <a href="#contact" class="flex items-center gap-3 hover:text-blue-400">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 15a4 4 0 0 1-4 4H7l-4 4V5a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/>
+      </svg>
+      Contact
+    </a>
+
+    <!-- Mobile Hire Me -->
+    <a href="#contact" class="bg-blue-600 text-center py-2 rounded-full font-semibold">
+      Hire Me
+    </a>
+
+  </div>
+</header>
+
+
+    <!-- HERO SECTION -->
+    <section id="home" class="relative min-h-screen flex items-center pt-20 px-6 overflow-hidden">
+        <!-- Background Shapes -->
+        <div class="absolute top-20 left-10 w-64 h-64 bg-blue-600/20 rounded-full blur-[100px] floating"></div>
+        <div class="absolute bottom-10 right-10 w-80 h-80 bg-blue-400/10 rounded-full blur-[100px]"></div>
+
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center w-full">
+            <div class="reveal-left">
+                <h1 class="text-5xl md:text-7xl font-bold mb-4">
+                    Hi, I'm <br> <span class="text-blue-500" id="name-animation">Atul Kumar</span>
+                </h1>
+                <h2 class="text-2xl md:text-3xl font-semibold mb-6 text-slate-300">
+                    I am a <span id="typing" class="text-blue-400"></span>
+                </h2>
+                <p class="text-slate-400 text-lg mb-8 max-w-lg">
+                    Working as a <span class="text-white font-medium">Cyber Security Analyst at TCS</span>. Specializing in threat intelligence and incident response.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#contact" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-bold flex items-center transition-all">
+                        Contact me  <i data-lucide="arrow-right" class="ml-2 w-5 h-5"></i>
+                    </a>
+                    <button onclick="downloadResume()" class="border border-blue-600/50 hover:bg-blue-600/10 text-white px-8 py-3 rounded-lg font-bold flex items-center transition-all">
+                        Download Resume <i data-lucide="download" class="ml-2 w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="reveal-right flex justify-center relative">
+                <div class="relative w-72 h-72 md:w-96 md:h-96">
+                    <div class="absolute inset-0 bg-blue-600 rounded-3xl rotate-6 opacity-20"></div>
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=800" 
+                         alt="Cyber Security" 
+                         class="relative z-10 w-full h-full object-cover rounded-3xl shadow-2xl border border-white/10">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-24 px-6 bg-slate-900/50">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-16 underline decoration-blue-500 underline-offset-8">About Me</h2>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-start">
+                <div class="reveal-left">
+                    <img src="https://images.unsplash.com/photo-1560179707-f14e90ef3623?auto=format&fit=crop&q=80&w=800" class="rounded-2xl shadow-xl grayscale hover:grayscale-0 transition-all duration-500" alt="Profile">
+                </div>
+                
+                <div class="reveal-right space-y-6">
+                    <p class="text-slate-300 leading-relaxed text-lg">
+                        Detailed-oriented and skilled <span class="text-blue-400 font-semibold">Cyber Security Analyst</span> with experience of 3+ years in monitoring, detecting and responding to security incidents. Proficient in analyzing security threats and implementing robust measures to safeguard organizational assets.
+                    </p>
+
+                    <!-- Education Cards -->
+                    <div class="space-y-4">
+                        <div class="glass p-5 rounded-xl flex items-start gap-4 hover:border-blue-500/50 transition-all">
+                            <div class="bg-blue-600/20 p-3 rounded-lg"><i data-lucide="graduation-cap" class="text-blue-400"></i></div>
+                            <div>
+                                <h4 class="font-bold text-lg">M.C.A</h4>
+                                <p class="text-sm text-slate-400">Sastra University | Chennai, Tamilnadu</p>
+                            </div>
+                        </div>
+                        <div class="glass p-5 rounded-xl flex items-start gap-4 hover:border-blue-500/50 transition-all">
+                            <div class="bg-blue-600/20 p-3 rounded-lg"><i data-lucide="book-open" class="text-blue-400"></i></div>
+                            <div>
+                                <h4 class="font-bold text-lg">B.C.A</h4>
+                                <p class="text-sm text-slate-400">Teerthanker Mahaveer University | Moradabad, UP</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-16">Core Skills</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6">
+                <!-- Skill Card Component -->
+                <script>
+                    const skills = [
+                        "Azure Sentinel", "CrowdStrike EDR", "Mimecast", "Defender", 
+                        "Email Security", "KQL", "Mitre Att&ck", "Incident Response", 
+                        "ServiceNow", "Python"
+                    ];
+                    document.write(skills.map(skill => `
+                        <div class="reveal glass p-6 rounded-2xl text-center hover:scale-105 hover:bg-blue-600/20 transition-all border-b-4 border-transparent hover:border-blue-500 group">
+                            <div class="bg-slate-800 w-12 h-12 rounded-lg flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-500 transition-colors">
+                                <i data-lucide="shield-check" class="text-blue-400 group-hover:text-white"></i>
+                            </div>
+                            <span class="font-semibold text-sm md:text-base">${skill}</span>
+                        </div>
+                    `).join(''));
+                </script>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-16">Contact Me</h2>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="reveal-left space-y-8">
+                    <div class="flex items-center gap-6">
+                        <div class="bg-blue-600 p-4 rounded-2xl"><i data-lucide="mail"></i></div>
+                        <div>
+                            <p class="text-slate-400">Email</p>
+                            <a href="mailto:atulkumar40387@gmail.com" class="text-xl font-bold hover:text-blue-400">atulkumar40387@gmail.com</a>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-6">
+                        <div class="bg-blue-600 p-4 rounded-2xl"><i data-lucide="phone"></i></div>
+                        <div>
+                            <p class="text-slate-400">Phone</p>
+                            <p class="text-xl font-bold">+91 1234567890</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-6">
+                        <div class="bg-blue-600 p-4 rounded-2xl"><i data-lucide="map-pin"></i></div>
+                        <div>
+                            <p class="text-slate-400">Location</p>
+                            <p class="text-xl font-bold">Chennai, Tamilnadu</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal-right">
+                    <form id="contactForm" class="glass p-8 rounded-3xl space-y-4">
+                        <input type="text" placeholder="Your Name" required class="w-full bg-slate-800 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-500">
+                        <input type="email" placeholder="Your Email" required class="w-full bg-slate-800 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-500">
+                        <textarea rows="4" placeholder="Your Message" required class="w-full bg-slate-800 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-500"></textarea>
+                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl transition-all flex justify-center items-center">
+                            Send Message <i data-lucide="send" class="ml-2 w-4 h-4"></i>
+                        </button>
+                    </form>
+                    <div id="successMessage" class="hidden mt-4 p-4 bg-green-500/20 text-green-400 rounded-xl text-center border border-green-500/50">
+                        Message sent successfully!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-12 px-6 border-t border-white/5 bg-slate-950">
+        <div class="max-w-7xl mx-auto flex flex-col md:row justify-between items-center gap-6">
+            <p class="text-slate-500">© 2026 Atul Kumar. All rights reserved.</p>
+            <div class="flex gap-6">
+                <a href="#" class="text-slate-400 hover:text-blue-500 transition-colors"><i data-lucide="linkedin"></i></a>
+                <a href="#" class="text-slate-400 hover:text-blue-500 transition-colors"><i data-lucide="github"></i></a>
+                <a href="#" class="text-slate-400 hover:text-blue-500 transition-colors"><i data-lucide="twitter"></i></a>
+            </div>
+            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="p-3 bg-slate-800 hover:bg-blue-600 rounded-full transition-all">
+                <i data-lucide="arrow-up" class="w-5 h-5"></i>
+            </button>
+        </div>
+    </footer>
+
+    <script>
+        // Initialization
+        window.addEventListener('load', () => {
+            document.getElementById('loader').classList.add('opacity-0');
+            setTimeout(() => document.getElementById('loader').remove(), 700);
+            lucide.createIcons();
+        });
+
+        // Header Scroll Effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('py-2');
+                header.querySelector('nav').classList.add('shadow-2xl');
+            } else {
+                header.classList.remove('py-2');
+                header.querySelector('nav').classList.remove('shadow-2xl');
+            }
+        });
+
+        // Typing Animation
+        new Typed('#typing', {
+            strings: ['Cyber Security Analyst', 'Incident Responder', 'SOC Professional', 'Threat Hunter'],
+            typeSpeed: 50,
+            backSpeed: 30,
+            loop: true
+        });
+
+        // Scroll Reveal Config
+        const sr = ScrollReveal({
+            origin: 'bottom',
+            distance: '60px',
+            duration: 1000,
+            delay: 200,
+            reset: false
+        });
+
+        sr.reveal('.reveal');
+        sr.reveal('.reveal-left', { origin: 'left' });
+        sr.reveal('.reveal-right', { origin: 'right' });
+
+        // Contact Form Submission
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            btn.innerHTML = 'Sending...';
+            setTimeout(() => {
+                btn.innerHTML = 'Sent!';
+                document.getElementById('successMessage').classList.remove('hidden');
+                e.target.reset();
+            }, 1500);
+        });
+
+        // Fake Resume Download
+        function downloadResume() {
+            const text = "Resume of Atul Kumar - Cyber Security Analyst";
+            const blob = new Blob([text], { type: 'text/plain' });
+            const element = document.createElement('a');
+            element.href = URL.createObjectURL(blob);
+            element.download = "Atul_Kumar_Resume.pdf";
+            document.body.appendChild(element);
+            element.click();
+            document.body.removeChild(element);
+        }
+
+         const btn = document.getElementById("menu-btn");
+  const menu = document.getElementById("mobile-menu");
+
+  btn.addEventListener("click", () => {
+    menu.classList.toggle("hidden");
+  });
+    </script>
+</body>
+</html>
